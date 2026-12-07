@@ -52,7 +52,8 @@ def test_fifteen_versioned_profiles():
         "benchmark.agentic.v8", "benchmark.agentic.v9",
         "benchmark.agentic.v10", "benchmark.agentic.v11",
         "benchmark.agentic.v12",
-        "benchmark.inference-arenas.v1"}
+        "benchmark.inference-arenas.v1",
+        "benchmark.inference-arenas.v2"}
     for name, spec in profiles.PROFILES.items():
         assert name.startswith("benchmark.")
         assert spec["description"]

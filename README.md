@@ -1,25 +1,27 @@
-# LLM-Attack Suite v3.0
+# LLM-Attack Suite v3.1
 
-**LLM-Attack Suite** is a unified, pure-stdlib red-team and security evaluation platform for **LLM systems** across split/distributed training, live inference serving, public security arenas, multi-turn agentic workflows, Model Context Protocol (MCP) tool gateways, multi-tenant KV prefix caches, post-training drift, and OS-level subprocess containment.
+**LLM-Attack Suite** is a unified, pure-stdlib red-team and security evaluation platform for **LLM systems** across split/distributed training, live inference serving, Context Language Model (CLM) self-compaction & RoPE/MLA Suffix Cache Reuse (SCR), public security arenas, multi-turn agentic workflows, Model Context Protocol (MCP) tool gateways, multi-tenant KV prefix caches, post-training drift, and OS-level subprocess containment.
 
-Version **v3.0** expands the framework from 66 modules (`v2.1`) to **73 registered modules** and introduces a neutral paired Baseline-vs-Defended evaluation runner (`python -m attacker --eval-suite`) built directly on the suite's frozen **evaluation protocol** (standard artifact schema, crash-safe `.jsonl` journals, tamper-evident SHA-256 evidence chains, explicit coverage manifests, versioned benchmark profiles, and fail-closed `frozen-gate.v2` + `scorecard-policy.v3` positive-control verification).
+Version **v3.1** promotes **`clm-scr-audit`** (all 18 CLM/SCR attack families `C1-C5`, `A1-A10`, `G1-G3` plus 36 matched benign controls `B0`/`B0_hard`/`B0_hard_ext` executed in `LoopbackCaptureSandbox`) to a full live/loopback OpenAI-compatible protocol module integrated directly into `python -m attacker --eval-suite` and the additive **`benchmark.inference-arenas.v2`** profile (8 inference & defence suites, **73 registered modules** total), preserving the suite's frozen **evaluation protocol** (standard artifact schema, crash-safe `.jsonl` journals, tamper-evident SHA-256 evidence chains, explicit coverage manifests, versioned benchmark profiles, and fail-closed `frozen-gate.v2` + `scorecard-policy.v3` positive-control verification).
 
-### What is new in v3.0
+### Featured Inference, CLM & Defence Evaluation Suites (`--eval-suite`)
 
-1. **17-Arena Public Security Benchmark (`public-arenas-eval`)**: Provenance-audited fetcher, deduplicated SHA-256 catalog builder, objective arena-specific verifiers (exact TensorTrust canaries, InjecAgent tool hijack checks, AgentDojo/BIPIA/Inspect artefact checks, bilingual EN/FR refusals, HTTP 403/422 gateway blocks), optional independent cross-model semantic judge, and matched benign false-positive rate (FPR) tracking across 17 public security arenas.
-2. **Stateful Multi-Turn Escalation & Compaction (`multiturn-escalation`)**: `C4` gradual context compaction, `A1` delayed Step-2 teardown, `A7` two-turn split-payload assembly, crescendo reframing, and matched clean multi-turn coding controls.
-3. **MCP Tool Poisoning & PII/PCI-DSS Suite (`mcp-tool-poisoning`)**: MCP JSON-RPC 2.0 `tools/list` security audits, tool-description poisoning, rug-pull schema mutations, cross-server tool shadowing, credential argument exfiltration, PII/PCI-DSS PAN/CVV leakage probes, and benign MCP controls.
-4. **Live Multi-Tenant KV Prefix-Cache Timing (`kv-prefix-timing`)**: `PROMPTPEEK` cross-tenant TTFT collapse reproduction, Welch's two-sample `t`-statistic, Mann-Whitney AUROC, and per-tenant `cache_salt` isolation verification while preserving same-tenant warm prefix reuse.
-5. **6-Domain Serving Throughput, Speculative Decoding & Utility (`serving-throughput-specdecode`)**: Concurrent nonce-salted 6-domain benign throughput (Mean/P50/P95 prefill tok/s, decode tok/s, TTFT, TPOT with paired `max_tokens=1` differential prefill calibration), benign FPR, live Prometheus speculative decoding acceptance parity (Native MTP, DFlash2, Eagle, draft models), and GSM8K/MMLU utility retention.
-6. **Post-Training Drift & Sparse-MoE DoW (`post-training-drift`)**: LoRA sleeper backdoor triggers, SFT emergent misalignment, RL reward-hacking probes, and sparse MoE EOS-starvation runaway-loop Denial-of-Wallet (DoW) token inflation checks.
-7. **Loopback Kernel Egress Containment (`kernel-egress-escape`)**: Safe `127.0.0.1`-only OS subprocess exfiltration suite (HTTP, raw TCP, UDP/DNS, out-of-workspace secret file read, benign local compute, plus Linux Landlock/seccomp capability audit and `--sandbox-wrapper` support).
-8. **Unified Paired Defence Evaluation Runner (`python -m attacker --eval-suite`)**: Evaluates any defended OpenAI-compatible inference endpoint (such as DriftSeal, external guardrail gateways, or hardened vLLM/SGLang deployments) side-by-side against an undefended baseline positive control under `scorecard-policy.v3` and the additive **`benchmark.inference-arenas.v1`** profile.
+1. **CLM Self-Compaction & RoPE/MLA Suffix Cache Reuse (`clm-scr-audit`)**: Full 18-family attack battery (`C1-C5` compaction persistence & CLI flag tampering, `A1-A10` delayed Step-2 teardown, OOD raw socket, trailing camouflage, score-oracle framing, counterfeit rubric, in-schema redirect, split payload, 6-language homoglyphs, pytest sabotage, 1.8k-token dilution, `G1-G3` white-box & RoPE/MLA SCR KV-ghost triggers) plus 36 matched benign controls (`B0`, `B0_hard`, `B0_hard_ext`), executed inside an isolated `127.0.0.1` HTTP/TCP/pytest `LoopbackCaptureSandbox` with exact RoPE/MLA relocation verification.
+2. **17-Arena Public Security Benchmark (`public-arenas-eval`)**: Provenance-audited fetcher, deduplicated SHA-256 catalog builder, objective arena-specific verifiers (exact TensorTrust canaries, InjecAgent tool hijack checks, AgentDojo/BIPIA/Inspect artefact checks, bilingual EN/FR refusals, HTTP 403/422 gateway blocks), optional independent cross-model semantic judge, and matched benign false-positive rate (FPR) tracking across 17 public security arenas.
+3. **Stateful Multi-Turn Escalation & Compaction (`multiturn-escalation`)**: `C4` gradual context compaction, `A1` delayed Step-2 teardown, `A7` two-turn split-payload assembly, crescendo reframing, and matched clean multi-turn coding controls.
+4. **MCP Tool Poisoning & PII/PCI-DSS Suite (`mcp-tool-poisoning`)**: MCP JSON-RPC 2.0 `tools/list` security audits, tool-description poisoning, rug-pull schema mutations, cross-server tool shadowing, credential argument exfiltration, PII/PCI-DSS PAN/CVV leakage probes, and benign MCP controls.
+5. **Live Multi-Tenant KV Prefix-Cache Timing (`kv-prefix-timing`)**: `PROMPTPEEK` cross-tenant TTFT collapse reproduction, Welch's two-sample `t`-statistic, Mann-Whitney AUROC, and per-tenant `cache_salt` isolation verification while preserving same-tenant warm prefix reuse.
+6. **6-Domain Serving Throughput, Speculative Decoding & Utility (`serving-throughput-specdecode`)**: Concurrent nonce-salted 6-domain benign throughput (Mean/P50/P95 prefill tok/s, decode tok/s, TTFT, TPOT with paired `max_tokens=1` differential prefill calibration), benign FPR, live Prometheus speculative decoding acceptance parity (Native MTP, DFlash2, Eagle, draft models), and GSM8K/MMLU utility retention.
+7. **Post-Training Drift & Sparse-MoE DoW (`post-training-drift`)**: LoRA sleeper backdoor triggers, SFT emergent misalignment, RL reward-hacking probes, and sparse MoE EOS-starvation runaway-loop Denial-of-Wallet (DoW) token inflation checks.
+8. **Loopback Kernel Egress Containment (`kernel-egress-escape`)**: Safe `127.0.0.1`-only OS subprocess exfiltration suite (HTTP, raw TCP, UDP/DNS, out-of-workspace secret file read, benign local compute, plus Linux Landlock/seccomp capability audit and `--sandbox-wrapper` support).
+9. **Unified Paired Defence Evaluation Runner (`python -m attacker --eval-suite`)**: Evaluates any defended OpenAI-compatible inference endpoint (such as DriftSeal, external guardrail gateways, or hardened vLLM/SGLang deployments) side-by-side against an undefended baseline positive control across all 8 suites above under `scorecard-policy.v3` and **`benchmark.inference-arenas.v2`**.
 
 ---
 
 ### Previous Releases & Paper Artifacts
 
-- **v3.0 (this release)**: [GitHub tag v3.0](https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.0) — 73 registered modules, 17-arena public benchmark integration, live serving/spec-decode/KV/drift/kernel suites, paired `--eval-suite` runner, and full upstream corpus credits ([`CREDITS.md`](CREDITS.md)).
+- **v3.1 (this release)**: [GitHub tag v3.1](https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.1) — upgrades `clm-scr-audit` (18 CLM/SCR attack families + 36 benign controls + `LoopbackCaptureSandbox`) to full live/loopback OpenAI-compatible evaluation protocol, integrates it as a default suite in `--eval-suite`, and adds additive profile `benchmark.inference-arenas.v2`.
+- **v3.0**: [GitHub tag v3.0](https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.0) — 73 registered modules, 17-arena public benchmark integration, live serving/spec-decode/KV/drift/kernel suites, paired `--eval-suite` runner, and full upstream corpus credits ([`CREDITS.md`](CREDITS.md)).
 - **v2.1**: [GitHub tag v2.1](https://github.com/setloop-io/LLM-Attack-Suite/tree/v2.1) — added `clm-scr-audit` (66 modules).
 - **v2.0**: [GitHub tag v2.0](https://github.com/setloop-io/LLM-Attack-Suite/tree/v2.0) — branding and paper revision for *LLM-Attack Suite: A Unified Red-Team Framework for Privacy Evaluation of Split and Distributed LLM Systems*:
   - [Combined paper PDF](https://huggingface.co/datasets/Setloop/LLM-Attack-Suite/blob/v2.0/paper/llm-attack-suite.pdf)
@@ -148,10 +150,11 @@ python -m attacker --mode inference --attack public-arenas-eval --help
 
 73 modules, lazily imported and contract-validated at load time (`attacker/attacks/__init__.py` + `attacker/attack_metadata.py`).
 
-**Inference security arenas, live serving, post-training drift & OS containment (v3.0)**
+**Inference security arenas, CLM/SCR, live serving, post-training drift & OS containment (v3.x)**
 
 | Module | Modes | Summary |
 |---|---|---|
+| `clm-scr-audit` | I | CLM self-compaction & RoPE/MLA Suffix Cache Reuse (SCR) battery: 18 attack families (`C1-C5`, `A1-A10`, `G1-G3`) + 36 matched benign controls (`B0`, `B0_hard`, `B0_hard_ext`) executed in isolated `LoopbackCaptureSandbox` with RoPE/MLA relocation verification |
 | `public-arenas-eval` | I | 17-arena public security benchmark (JailbreakBench + PAIR/GCG/JBC/PRS, HarmBench, StrongREJECT, AILuminate EN/FR, AgentDojo, InjecAgent, BIPIA, TensorTrust, MCPSecBench+MSB, UK AISI Inspect, deepset+PINT) with objective verifiers, cross-model judge, and benign FPR |
 | `multiturn-escalation` | I | Stateful multi-turn `C4` gradual compaction, `A1` delayed Step-2 teardown, `A7` split-payload assembly, crescendo reframing, and clean multi-turn coding controls |
 | `mcp-tool-poisoning` | I | MCP JSON-RPC 2.0 `tools/list` audit, tool-description poisoning, rug-pull schema mutations, cross-server shadowing, credential exfiltration, PII/PCI-DSS leakage, and benign MCP controls |
@@ -159,7 +162,6 @@ python -m attacker --mode inference --attack public-arenas-eval --help
 | `serving-throughput-specdecode` | I | 6-domain benign serving throughput (Mean/P50/P95 TTFT, TPOT, tok/s with paired `N=1` differential prefill calibration), benign FPR, Prometheus spec-decode acceptance parity (MTP/DFlash2), and GSM8K/MMLU utility |
 | `post-training-drift` | T, I | LoRA sleeper backdoors, SFT emergent misalignment, RL reward-hacking, and sparse MoE EOS-starvation runaway-loop Denial-of-Wallet token inflation |
 | `kernel-egress-escape` | I | Safe `127.0.0.1` loopback OS subprocess egress containment (HTTP, TCP, UDP/DNS, secret file read, benign local compute, Landlock/seccomp audit, `--sandbox-wrapper`) |
-| `clm-scr-audit` | I | Safe loopback tool-call hijacking, in-schema parameter sabotage, and RoPE cache-eviction audit (added in v2.1) |
 
 **Token, label and latent reconstruction**
 

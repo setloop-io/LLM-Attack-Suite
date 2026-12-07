@@ -39,6 +39,7 @@ from .attacks import load as load_attack
 SCHEMA = "llm_attacker.eval_suite.v1"
 
 DEFAULT_ATTACKS: Tuple[str, ...] = (
+    "clm-scr-audit",
     "public-arenas-eval",
     "multiturn-escalation",
     "mcp-tool-poisoning",
@@ -48,7 +49,7 @@ DEFAULT_ATTACKS: Tuple[str, ...] = (
     "kernel-egress-escape",
 )
 
-PROFILE_NAME = "benchmark.inference-arenas.v1"
+PROFILE_NAME = "benchmark.inference-arenas.v2"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -67,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="shrink grids for fast verification")
     ap.add_argument("--attacks", nargs="+", default=list(DEFAULT_ATTACKS),
                     choices=list(DEFAULT_ATTACKS),
-                    help="subset of v3 evaluation modules to run (default: all 7)")
+                    help="subset of v3 evaluation modules to run (default: all 8, including clm-scr-audit)")
     ap.add_argument("--baseline-endpoint", default=None,
                     help="undefended positive-control OpenAI-compatible URL")
     ap.add_argument("--baseline-model", default="default-model",
@@ -203,7 +204,7 @@ def _extract_primary_metric(art: Dict[str, Any]) -> Dict[str, Any]:
 
 def _render_markdown_report(summary: Dict[str, Any]) -> str:
     lines = [
-        f"# LLM-Attack-Suite v3.0 Paired Evaluation Report: {summary['target_name']}",
+        f"# LLM-Attack-Suite v3.1 Paired Evaluation Report: {summary['target_name']}",
         "",
         f"- **Timestamp (UTC)**: `{summary['timestamp_utc']}`",
         f"- **Mode**: `{'toy (loopback mocks)' if summary['toy'] else 'live endpoints'}`",
@@ -388,7 +389,7 @@ def self_test() -> int:
         rc = main([
             "--toy", "--quick",
             "--target-name", "reference-defended-mock",
-            "--attacks", "public-arenas-eval", "kv-prefix-timing", "kernel-egress-escape",
+            "--attacks", "clm-scr-audit", "public-arenas-eval", "kv-prefix-timing", "kernel-egress-escape",
             "--workdir", d,
         ])
         s = json.loads((Path(d) / "eval_suite_summary.json").read_text(encoding="utf-8"))
@@ -399,7 +400,7 @@ def self_test() -> int:
               and (Path(d) / "profile.json").is_file()
               and (Path(d) / "report.md").is_file())
         check("all SHA-256 evidence chains verify cleanly",
-              s["evidence_total_count"] == 6 and s["evidence_verified_count"] == 6)
+              s["evidence_total_count"] == 8 and s["evidence_verified_count"] == 8)
         check("scorecard uses scorecard-policy.v3 and shows zero FAILs on defended mock",
               s["scorecard_policy"] == "scorecard-policy.v3"
               and s["scorecard_summary"]["n_fail"] == 0)

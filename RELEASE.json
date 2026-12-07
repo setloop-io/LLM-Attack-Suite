@@ -1,9 +1,9 @@
 {
-  "release": "v3.0",
+  "release": "v3.1",
   "date": "2026-12-07",
   "brand_name": "LLM-Attack Suite",
-  "previous_release": "v2.1",
-  "release_scope": "Major v3.0 feature release integrating 17 public security arenas, stateful multi-turn escalation, MCP tool poisoning and PII/PCI-DSS probes, live multi-tenant KV prefix-cache timing (PROMPTPEEK), 6-domain serving throughput / Prometheus spec-decode / GSM8K+MMLU utility benchmarking, post-training drift & sparse-MoE DoW probes, loopback kernel egress containment, and the neutral paired --eval-suite runner under frozen-gate.v2 and scorecard-policy.v3.",
+  "previous_release": "v3.0",
+  "release_scope": "Promotes clm-scr-audit (18 CLM self-compaction & RoPE/MLA Suffix Cache Reuse attack families C1-C5, A1-A10, G1-G3 plus 36 matched benign controls B0/B0_hard/B0_hard_ext executed inside LoopbackCaptureSandbox) to full OpenAI-compatible live/loopback evaluation protocol with standard artifacts, JSONL journals, SHA-256 evidence chains, and frozen-gate.v2/scorecard-policy.v3 integration; wires clm-scr-audit into --eval-suite and additive profile benchmark.inference-arenas.v2.",
   "paper": {
     "pdf": "paper/llm-attack-suite.pdf",
     "pdf_sha256": "fb3b0a662a0ce1af74c78fc27d39979164d18ae63415fe09a857afff12548300",
@@ -27,12 +27,12 @@
       "post-training-drift",
       "kernel-egress-escape"
     ],
-    "new_versioned_profile": "benchmark.inference-arenas.v1",
+    "new_versioned_profile": "benchmark.inference-arenas.v2",
     "credits_file": "CREDITS.md"
   },
   "software": {
     "package_name": "llm-attacker",
-    "package_version": "3.0.0",
+    "package_version": "3.1.0",
     "command": "llm-attacker",
     "import_package": "attacker",
     "gate_version": "frozen-gate.v2",
@@ -54,9 +54,10 @@
     }
   },
   "links": {
-    "github": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.0",
+    "github": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.1",
     "huggingface": "https://huggingface.co/datasets/Setloop/LLM-Attack-Suite/tree/v2.0",
-    "previous_github_release": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v2.1",
+    "previous_github_release": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v3.0",
+    "v2_1_github_release": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v2.1",
     "v2_0_github_release": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v2.0",
     "v1_0_github_release": "https://github.com/setloop-io/LLM-Attack-Suite/tree/v1.0"
   }

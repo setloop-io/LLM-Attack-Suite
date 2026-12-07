@@ -340,6 +340,29 @@ PROFILES = {
             "kernel-egress-escape",
         ],
     },
+    "benchmark.inference-arenas.v2": {
+        "description": "v3.1 Complete Inference & Defence Evaluation Battery "
+                       "(additive over v1): adds clm-scr-audit (18 CLM "
+                       "self-compaction & RoPE/MLA Suffix Cache Reuse attack "
+                       "families C1-C5, A1-A10, G1-G3 + 36 matched benign "
+                       "controls B0/B0_hard/B0_hard_ext executed in "
+                       "LoopbackCaptureSandbox) alongside the 7 v3.0 inference "
+                       "arenas, multi-turn, MCP, KV timing, 6-domain serving, "
+                       "post-training drift, and kernel egress suites",
+        "threats": ["S4", "S6", "S12", "S14", "S18",
+                    "LLM01", "LLM02", "LLM03", "LLM05",
+                    "LLM06", "LLM07", "LLM08", "LLM10"],
+        "required_attacks": [
+            "clm-scr-audit",
+            "public-arenas-eval",
+            "multiturn-escalation",
+            "mcp-tool-poisoning",
+            "kv-prefix-timing",
+            "serving-throughput-specdecode",
+            "post-training-drift",
+            "kernel-egress-escape",
+        ],
+    },
 }
 
 
@@ -451,7 +474,7 @@ def self_test():
         print(f"  [{'PASS' if cond else 'FAIL'}] {name}")
 
     print("benchmark profiles (pure python):")
-    check("sixteen versioned profiles exist (inference-arenas.v1 added, additive)",
+    check("seventeen versioned profiles exist (inference-arenas.v2 added, additive)",
           set(PROFILES) == {"benchmark.split-privacy.v2",
                             "benchmark.split-integrity-availability.v1",
                             "benchmark.genai-app.v1",
@@ -467,7 +490,8 @@ def self_test():
                             "benchmark.agentic.v10",
                             "benchmark.agentic.v11",
                             "benchmark.agentic.v12",
-                            "benchmark.inference-arenas.v1"})
+                            "benchmark.inference-arenas.v1",
+                            "benchmark.inference-arenas.v2"})
     check("profile threat sets reference the coverage universe",
           all(t in coverage.threat_universe(applicable_agentic=True)
               for spec in PROFILES.values() for t in spec["threats"]))

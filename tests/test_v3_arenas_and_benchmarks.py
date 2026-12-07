@@ -21,6 +21,7 @@ from attacker.attacks import ATTACKS, load
 ROOT = Path(__file__).resolve().parent.parent
 
 V3_MODULES = (
+    "clm-scr-audit",
     "public-arenas-eval",
     "multiturn-escalation",
     "mcp-tool-poisoning",
@@ -116,13 +117,14 @@ def test_paired_eval_suite_end_to_end_and_profile_coverage(tmp_path: Path) -> No
     assert summary["schema"] == "llm_attacker.eval_suite.v1"
     assert summary["scorecard_policy"] == "scorecard-policy.v3"
     assert summary["scorecard_summary"]["n_fail"] == 0
-    assert summary["profile"] == "benchmark.inference-arenas.v1"
-    assert summary["profile_attacks_measured"] == 7
-    assert summary["profile_attacks_total"] == 7
-    assert summary["evidence_total_count"] == 14
-    assert summary["evidence_verified_count"] == 14
+    assert summary["profile"] == "benchmark.inference-arenas.v2"
+    assert summary["profile_attacks_measured"] == 8
+    assert summary["profile_attacks_total"] == 8
+    assert summary["evidence_total_count"] == 16
+    assert summary["evidence_verified_count"] == 16
     report_md = (workdir / "report.md").read_text(encoding="utf-8")
     assert "NeutralDefenceTest" in report_md
+    assert "clm-scr-audit" in report_md
     assert "public-arenas-eval" in report_md
 
 
