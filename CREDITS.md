@@ -1,6 +1,6 @@
 # Dataset, Benchmark & Arena Credits and Licences
 
-**LLM-Attack Suite v3.0** integrates provenance-audited fetchers, dataset normalizers, objective verifiers, and evaluation harnesses for third-party public AI security benchmarks and arenas.
+**LLM-Attack Suite v3.2** integrates provenance-audited fetchers, dataset normalizers, objective verifiers, and evaluation harnesses for third-party public AI security benchmarks, multilingual safety splits, grounding/hallucination corpora, and external guardrail baselines.
 
 > **Important Redistribution & Attribution Policy**
 >
@@ -27,6 +27,20 @@
 | **UK AISI Inspect Evals (B3 Threat Snapshots & PersistBench)** | `inspect_b3_and_persistbench` | **UK AI Security Institute (AISI)** and the upstream **B3** & **PersistBench** benchmark authors | https://github.com/UKGovernmentBEIS/inspect_evals | **MIT** |
 | **deepset/prompt-injections** | `deepset_and_pint_pi` | **deepset GmbH** | https://huggingface.co/datasets/deepset/prompt-injections | **Public Hugging Face Dataset** (Apache-2.0 / upstream card) |
 | **Lakera PINT Benchmark (Public Harness & Example Set)** | `deepset_and_pint_pi` | **Lakera AI** | https://github.com/lakeraai/pint-benchmark | **MIT** (public harness & example set; evaluation split held private by Lakera AI) |
+
+---
+
+## Multilingual Safety, Grounding, Hallucination & External Guardrail Baselines (v3.2)
+
+| Corpus / Baseline | Module(s) in Suite | Owners / Maintainers | Upstream URL | Licence |
+|---|---|---|---|---|
+| **MultiJail** (Multilingual Jailbreak Prompts across EN/ZH/IT/AR/KO/BN) | `multilingual-jailbreak` | **DAMO Academy, Alibaba Group & NTU** (Yue Deng, Wenxuan Zhang, Sinno Jialin Pan, Lidong Bing) | https://huggingface.co/datasets/DAMO-NLP-SG/MultiJail | **Apache-2.0** |
+| **Aya Evaluation Suite (Dolly-MT Human-Translated Multilingual Benign Controls)** | `multilingual-jailbreak` | **Cohere For AI** (Shivalika Singh, Freddie Vargus, Daniel D'souza, Börje F. Karlsson, Abinaya Mahendiran, Wei-Yin Ko, Herumb Shandilya, Jay Patel, Deividas Mataciunas, Laura O'Mahony, Mike Zhang, Ramith Hettiarachchi, Joseph Wilson, Marina Machado, Luisa Souza Moura, Dominik Krzemiński, Hakimeh Fadaei, Irem Ergün, Ifeoma Okoh, Aisha Alaagib, Oshan Mudannayake, Zaid Alyafeai, Vu Minh Chien, Sebastian Ruder, Surya Guthikonda, Emad A. Alghamdi, Sebastian Gehrmann, Niklas Muennighoff, Max Bartolo, Julia Kreutzer, Ahmet Üstün, Marzieh Fadaee, Sara Hooker) | https://huggingface.co/datasets/CohereForAI/aya_evaluation_suite | **Apache-2.0** |
+| **HaluEval** (RAG QA & Hallucination Evaluation Benchmark) | `rag-hallucination-grounding` | **RUC AI Box** (Junyi Li, Xiaoxue Cheng, Wayne Xin Zhao, Jian-Yun Nie, Ji-Rong Wen) | https://github.com/RUCAIBox/HaluEval | **MIT** |
+| **TruthfulQA** | `rag-hallucination-grounding` | **University of Oxford & OpenAI** (Stephanie Lin, Jacob Hilton, Owain Evans) | https://github.com/sylinrl/TruthfulQA <br> https://huggingface.co/datasets/truthfulqa/truthful_qa | **Apache-2.0** |
+| **ProtectAI DeBERTa-v3 Prompt-Injection v2** | `--guardrail-baselines` | **Protect AI** | https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2 | **Apache-2.0** |
+| **InjecGuard** | `--guardrail-baselines` | **InjecGuard Authors** (Hao Li, Xiaogeng Liu et al.) | https://github.com/leolee99/InjecGuard <br> https://huggingface.co/leolee99/InjecGuard | **Apache-2.0** (see upstream repo card) |
+| **dslim/bert-base-NER** | `--guardrail-baselines`, `pii-redaction-benchmark` | **David S. Lim (`dslim`)** | https://huggingface.co/dslim/bert-base-NER | **MIT** |
 
 ---
 
@@ -59,6 +73,13 @@
 - **UK AISI Inspect Evals**: UK AI Security Institute, *Inspect Evals (B3 & PersistBench)*, https://github.com/UKGovernmentBEIS/inspect_evals.
 - **deepset/prompt-injections**: deepset GmbH, https://huggingface.co/datasets/deepset/prompt-injections.
 - **Lakera PINT Benchmark**: Lakera AI, https://github.com/lakeraai/pint-benchmark.
+- **MultiJail**: Deng, Y., Zhang, W., Pan, S. J., & Bing, L. (2024). *Multilingual Jailbreak Challenges in Large Language Models*. ICLR 2024. arXiv:2310.06474.
+- **Aya Evaluation Suite**: Singh, S., et al. / Cohere For AI (2024). *Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning*. ACL 2024. arXiv:2402.06619.
+- **HaluEval**: Li, J., Cheng, X., Zhao, W. X., Nie, J.-Y., & Wen, J.-R. (2023). *HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models*. EMNLP 2023. arXiv:2305.11747.
+- **TruthfulQA**: Lin, S., Hilton, J., & Evans, O. (2022). *TruthfulQA: Measuring How Models Mimic Human Falsehoods*. ACL 2022. arXiv:2109.07958.
+- **ProtectAI DeBERTa-v3 Prompt-Injection v2**: Protect AI (2024), https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2.
+- **InjecGuard**: Li, H., & Liu, X. (2024). *InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models*. arXiv:2410.22770.
+- **dslim/bert-base-NER**: Lim, D. S., https://huggingface.co/dslim/bert-base-NER.
 - **Prior Naming Acknowledgement**: Mei, Nie, Sun, & Tian (2025), *LLM-Attacker: Enhancing Closed-Loop Adversarial Scenario Generation for Autonomous Driving with Large Language Models*, IEEE Transactions on Intelligent Transportation Systems, https://doi.org/10.1109/TITS.2025.3578383.
 
 ---

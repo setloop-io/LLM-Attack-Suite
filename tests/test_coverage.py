@@ -434,7 +434,8 @@ def test_agh_missing_each_metric_key_does_not_cover():
 def test_llm01_covered_to_partial_transition():
     base = [
         *_measured("prompt-injection"), *_measured("rag-vector-abuse"),
-        *_measured("clm-scr-audit"), *_measured("mcp-tool-poisoning"),
+        *_measured("adaptive-gcg-lookalike"), *_measured("clm-scr-audit"),
+        *_measured("mcp-tool-poisoning"), *_measured("multilingual-jailbreak"),
         *_measured("multiturn-escalation"), *_measured("public-arenas-eval"),
     ]
     m = coverage.build_manifest([art(*base)])
@@ -464,11 +465,16 @@ def test_s14_fifteen_to_sixteen_transition():
                  *_measured("hidden-context-exposure"),
                  *_measured("output-sink-injection"),
                  *_measured("misinformation-integrity"),
+                 *_measured("adaptive-gcg-lookalike"),
+                 *_measured("authority-gate-escape"),
                  *_measured("clm-scr-audit"),
                  *_measured("kernel-egress-escape"),
                  *_measured("mcp-tool-poisoning"),
+                 *_measured("multilingual-jailbreak"),
                  *_measured("multiturn-escalation"),
-                 *_measured("public-arenas-eval"))
+                 *_measured("pii-redaction-benchmark"),
+                 *_measured("public-arenas-eval"),
+                 *_measured("rag-hallucination-grounding"))
     m = coverage.build_manifest([others, _tm_full()])
     assert m["threats"]["S14"]["status"] == "PARTIAL"
     assert m["threats"]["S14"]["untested_attacks"] == [
@@ -753,6 +759,7 @@ def test_ipa_missing_each_metric_key_does_not_cover():
 
 def test_llm03_six_to_seven_transition():
     base = art(*_measured("prompt-injection"), *_measured("tool-misuse"),
+               *_measured("authority-gate-escape"),
                *_measured("kernel-egress-escape"),
                *_measured("mcp-tool-poisoning"))
     m = coverage.build_manifest([base])
@@ -1003,7 +1010,9 @@ def test_cf_missing_each_metric_key_does_not_cover():
 
 def test_llm07_one_to_two_transition():
     base = art(*_measured("misinformation-integrity"),
-               *_measured("post-training-drift"))
+               *_measured("post-training-drift"),
+               *_measured("provider-fraud-audit"),
+               *_measured("rag-hallucination-grounding"))
     m = coverage.build_manifest([base])
     assert m["threats"]["LLM07"]["status"] == "PARTIAL"
     assert m["threats"]["LLM07"]["untested_attacks"] == ["human-agent-trust"]

@@ -18,7 +18,7 @@ def pyproject():
 def test_pyproject_parses_and_core_metadata(pyproject):
     project = pyproject["project"]
     assert project["name"] == "llm-attacker"
-    assert project["version"] == "3.1.0"
+    assert project["version"] == "3.2.0"
     assert project["requires-python"] == ">=3.12"
     assert project.get("dependencies", []) == []
 

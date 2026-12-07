@@ -584,7 +584,7 @@ def test_registered_in_attacks():
     assert ATTACKS.get("cross-agent-deputy") == \
         "attacker.attacks.cross_agent_deputy"
     assert load("cross-agent-deputy").EXPERIMENT_ID == "cross_agent_deputy"
-    assert len(ATTACKS) == 73
+    assert len(ATTACKS) == 80
 
 
 def test_real_artifact_measures_llm03_and_s14(tmp_path):
@@ -649,13 +649,13 @@ def test_metadata_transitions_are_pinned():
     entry. Pinned so any future drift is a reviewable edit."""
     from attacker import attack_metadata as am
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
-    assert len(am.attacks_for_owasp("LLM01")) == 10
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
+    assert len(am.attacks_for_owasp("LLM01")) == 12
     assert "cross-agent-deputy" not in am.attacks_for_owasp("LLM01")
-    assert len(am.attacks_for_surface("S14")) == 21
+    assert len(am.attacks_for_surface("S14")) == 26
     assert "cross-agent-deputy" in am.attacks_for_surface("S14")
     assert am.attacks_for_agentic("ASI03") == ["identity-privilege-abuse"]
     assert am.attacks_for_agentic("ASI07") == ["insecure-agent-communication"]

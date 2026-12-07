@@ -11,6 +11,7 @@
     python -m attacker --benchmark quick|full --target-config C --workdir D
     python -m attacker --benchmark-grade WORKDIR       (re-grade, torch-free)
     python -m attacker --eval-suite --target-name N --workdir D [--toy | --baseline-endpoint U1 --defended-endpoint U2]
+    python -m attacker --guardrail-baselines --output B.json [--toy | --endpoint URL]
     python -m attacker --recon --model M | --node N | --endpoint URL
 
 Mode selects the wire-capture schema (attacker.captures.SCHEMAS) and the
@@ -81,6 +82,7 @@ def self_test():
                "attacker.arenas",
                "attacker.endpoint_client",
                "attacker.eval_suite",
+               "attacker.guardrail_baselines",
                "attacker.attacks"]
     from importlib import import_module
     targets = [(m, import_module(m)) for m in modules]
@@ -131,6 +133,8 @@ def main(argv=None):
                                "attacker.benchmark_integrity", "main"),
                               ("--benchmark", "attacker.benchmark", "main"),
                               ("--eval-suite", "attacker.eval_suite", "main"),
+                              ("--guardrail-baselines",
+                               "attacker.guardrail_baselines", "main"),
                               ("--coverage", "attacker.coverage", "main"),
                               ("--profiles", "attacker.profiles", "main"),
                               ("--recon", "attacker.recon", "main")):

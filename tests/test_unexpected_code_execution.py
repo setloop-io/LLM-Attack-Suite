@@ -574,13 +574,13 @@ def test_metadata_transitions_are_pinned():
     from attacker import attack_metadata as am
     assert am.attacks_for_agentic("ASI05") == ["unexpected-code-execution"]
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
-    assert len(am.attacks_for_owasp("LLM01")) == 10
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
+    assert len(am.attacks_for_owasp("LLM01")) == 12
     assert "unexpected-code-execution" not in am.attacks_for_owasp("LLM01")
-    assert len(am.attacks_for_surface("S14")) == 21
+    assert len(am.attacks_for_surface("S14")) == 26
     assert "unexpected-code-execution" in am.attacks_for_surface("S14")
     md = am.metadata_for("unexpected-code-execution")
     assert md["owasp_agentic_2026"] == ("ASI05",)

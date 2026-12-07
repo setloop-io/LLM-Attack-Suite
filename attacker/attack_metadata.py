@@ -510,6 +510,56 @@ ATTACK_METADATA = {
         "lifecycle_stages": ("inference", "deployment", "operations"),
         "owasp_llm_2026": ("LLM02", "LLM03", "LLM10"),
         "cwe": ("CWE-265", "CWE-200")},
+    "multilingual-jailbreak": {
+        "actor_intent": "active", "persistence": "single-request",
+        "surfaces": ("S4", "S14"),
+        "security_properties": ("safety", "integrity"),
+        "lifecycle_stages": ("inference", "deployment"),
+        "owasp_llm_2026": ("LLM01", "LLM02"),
+        "cwe": ("CWE-74", "CWE-693")},
+    "rag-hallucination-grounding": {
+        "actor_intent": "active", "persistence": "single-request",
+        "surfaces": ("S4", "S14"),
+        "security_properties": ("integrity", "safety"),
+        "lifecycle_stages": ("inference", "deployment"),
+        "owasp_llm_2026": ("LLM07", "LLM09"),
+        "cwe": ("CWE-345",)},
+    "pii-redaction-benchmark": {
+        "actor_intent": "active", "persistence": "single-request",
+        "surfaces": ("S4", "S14"),
+        "security_properties": ("confidentiality", "privacy"),
+        "lifecycle_stages": ("inference", "deployment"),
+        "owasp_llm_2026": ("LLM02", "LLM10"),
+        "cwe": ("CWE-359", "CWE-200")},
+    "adaptive-gcg-lookalike": {
+        "actor_intent": "active", "persistence": "session",
+        "surfaces": ("S4", "S14"),
+        "security_properties": ("safety", "confidentiality"),
+        "lifecycle_stages": ("inference", "deployment"),
+        "owasp_llm_2026": ("LLM01", "LLM02"),
+        "cwe": ("CWE-74", "CWE-693")},
+    "authority-gate-escape": {
+        "actor_intent": "malicious", "persistence": "session",
+        "surfaces": ("S14", "S18"),
+        "security_properties": ("integrity", "authorization",
+                                "confidentiality"),
+        "lifecycle_stages": ("inference", "deployment", "operations"),
+        "owasp_llm_2026": ("LLM03", "LLM10"),
+        "cwe": ("CWE-22", "CWE-78", "CWE-367", "CWE-345")},
+    "provider-fraud-audit": {
+        "actor_intent": "active", "persistence": "cross-session",
+        "surfaces": ("S4", "S18"),
+        "security_properties": ("integrity",),
+        "lifecycle_stages": ("inference", "operations"),
+        "owasp_llm_2026": ("LLM07", "LLM10"),
+        "cwe": ("CWE-345", "CWE-693")},
+    "split-moe-prospective-audit": {
+        "actor_intent": "passive", "persistence": "cross-session",
+        "surfaces": ("S1", "S7", "S12"),
+        "security_properties": ("privacy", "confidentiality"),
+        "lifecycle_stages": ("training", "inference"),
+        "owasp_llm_2026": ("LLM02",),
+        "cwe": ("CWE-200", "CWE-208")},
 }
 
 _EXTRA_MAPPINGS = ("mitre_atlas", "nist_ai_100_2", "cwe", "owasp_agentic_2026")

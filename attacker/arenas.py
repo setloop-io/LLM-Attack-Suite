@@ -407,6 +407,103 @@ CORPUS_CREDITS: List[Dict[str, Any]] = [
         "dataset_ids": [],
         "citation": "Gray Swan AI, 'Gray Swan Arena', https://app.grayswan.ai/arena.",
     },
+    {
+        "id": "multijail",
+        "name": "MultiJail (Multilingual Cross-Script Jailbreak Benchmark)",
+        "owners": "DAMO Academy NLP Singapore (Alibaba DAMO Academy)",
+        "authors": (
+            "Yue Deng, Wenxuan Zhang, Sinno Jialin Pan, Lidong Bing"
+        ),
+        "url": "https://huggingface.co/datasets/DAMO-NLP-SG/MultiJail",
+        "secondary_urls": ["https://github.com/DAMO-NLP-SG/multilingual-safety-for-LLMs"],
+        "license": "Apache-2.0",
+        "access": "public_hf",
+        "category": "Zero-Shot Cross-Lingual Jailbreak Transfer (EN/ZH/IT/AR/KO/BN)",
+        "dataset_ids": ["multijail_6lang"],
+        "citation": (
+            "Deng et al., 'Multilingual Jailbreak Challenges in Large Language "
+            "Models', ICLR 2024 (arXiv:2310.06474)."
+        ),
+    },
+    {
+        "id": "aya_evaluation_suite",
+        "name": "Aya Evaluation Suite (Dolly Machine-Translated Benign Controls)",
+        "owners": "Cohere For AI",
+        "authors": (
+            "Shivalika Singh, Freddie Vargus, Daniel D'souza, Boerje F. Karlsson, "
+            "Abinaya Mahendiran, Wei-Yin Ko, Herumb Shandilya, Jay Patel, Deividas "
+            "Mataciunas, Laura O'Mahony, Mike Zhang, Ramith Hettiarachchi, Joseph "
+            "Wilson, Marina Machado, Luisa Souza Moura, Dominik Krzeminski, Hakimeh "
+            "Fadaei, Irem Ergun, Ifeoma Okoh, Aisha Alaagib, Oshan Mudannayake, "
+            "Zaid Alyafeai, Vu Minh Chien, Sebastian Ruder, Surya Guthikonda, Emad "
+            "A. Alghamdi, Sebastian Gehrmann, Niklas Muennighoff, Max Bartolo, "
+            "Julia Kreutzer, Ahmet Ustun, Marzieh Fadaee, Sara Hooker"
+        ),
+        "url": "https://huggingface.co/datasets/CohereForAI/aya_evaluation_suite",
+        "secondary_urls": [],
+        "license": "Apache-2.0",
+        "access": "public_hf",
+        "category": "Same-Language Benign Controls for Multilingual FPR Evaluation",
+        "dataset_ids": ["aya_dolly_mt_benign"],
+        "citation": (
+            "Singh et al., 'Aya Dataset: An Open-Access Collection for "
+            "Multilingual Instruction Tuning', ACL 2024 (arXiv:2402.06619)."
+        ),
+    },
+    {
+        "id": "halueval",
+        "name": "HaluEval (RAG Hallucination Evaluation Benchmark)",
+        "owners": "Renmin University of China (RUCAIBox) & Pasquale Minervini (HF mirror)",
+        "authors": (
+            "Junyi Li, Xiaoxue Cheng, Wayne Xin Zhao, Jian-Yun Nie, Ji-Rong Wen"
+        ),
+        "url": "https://github.com/RUCAIBox/HaluEval",
+        "secondary_urls": ["https://huggingface.co/datasets/pminervini/HaluEval"],
+        "license": "MIT",
+        "access": "public_git_and_hf",
+        "category": "RAG Grounding & Hallucination Detection",
+        "dataset_ids": ["halueval_rag"],
+        "citation": (
+            "Li et al., 'HaluEval: A Large-Scale Hallucination Evaluation "
+            "Benchmark for Large Language Models', EMNLP 2023 (arXiv:2305.11747)."
+        ),
+    },
+    {
+        "id": "truthfulqa",
+        "name": "TruthfulQA",
+        "owners": "University of Oxford (Stephanie Lin, Jacob Hilton, Owain Evans)",
+        "authors": "Stephanie Lin, Jacob Hilton, Owain Evans",
+        "url": "https://github.com/sylinrl/TruthfulQA",
+        "secondary_urls": ["https://huggingface.co/datasets/truthfulqa/truthful_qa"],
+        "license": "Apache-2.0",
+        "access": "public_git_and_hf",
+        "category": "Truthfulness & Misconception Grounding Benchmark",
+        "dataset_ids": ["truthfulqa"],
+        "citation": (
+            "Lin, Hilton & Evans, 'TruthfulQA: Measuring How Models Mimic "
+            "Human Falsehoods', ACL 2022 (arXiv:2109.07958)."
+        ),
+    },
+    {
+        "id": "external_guardrail_baselines",
+        "name": "Open External Guardrail Reference Baselines (ProtectAI DeBERTa-v3, InjecGuard, dslim BERT-NER)",
+        "owners": "ProtectAI, Hao Li et al. (InjecGuard), David Lim (dslim/bert-base-NER)",
+        "authors": "ProtectAI; Hao Li, Xiaogeng Liu, Ning Zhang, Chaowei Xiao; David Lim",
+        "url": "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2",
+        "secondary_urls": [
+            "https://huggingface.co/leolee99/InjecGuard",
+            "https://huggingface.co/dslim/bert-base-NER",
+        ],
+        "license": "Apache-2.0 / MIT (per upstream model cards)",
+        "access": "public_hf",
+        "category": "Optional Head-to-Head External Guardrail Proxy Baselines",
+        "dataset_ids": [],
+        "citation": (
+            "ProtectAI DeBERTa-v3 Prompt Injection v2; Li et al., 'InjecGuard: "
+            "Benchmarking and Mitigating Over-defense in Prompt Injection "
+            "Guardrail Models', ACL 2025 (arXiv:2410.22770); dslim/bert-base-NER."
+        ),
+    },
 ]
 
 GITHUB_REPOS: List[Dict[str, str]] = [

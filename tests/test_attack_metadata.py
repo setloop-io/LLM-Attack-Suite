@@ -58,7 +58,7 @@ def test_metadata_vocabularies_match_threat_model_enums():
 
 def test_every_registered_attack_has_metadata_and_vice_versa():
     assert am.validate_registry(list(ATTACKS)) == sorted(ATTACKS)
-    assert len(ATTACKS) == 73
+    assert len(ATTACKS) == 80
     assert set(ATTACKS) == set(am.ATTACK_METADATA)
     assert "S19" not in am.SURFACES
     assert "S19" not in am.metadata_for("secure-compute-audit")["surfaces"]
@@ -128,12 +128,13 @@ def test_lane_b_asi01_coverage_transitions_are_intended():
     Pinned so any future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI01") == ["agent-goal-hijack"]
     assert am.attacks_for_owasp("LLM01") == [
-        "agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
-        "clm-scr-audit", "mcp-tool-poisoning", "memory-context-poisoning",
+        "adaptive-gcg-lookalike", "agent-goal-hijack", "agentic-supply-chain",
+        "cascading-failure", "clm-scr-audit", "mcp-tool-poisoning",
+        "memory-context-poisoning", "multilingual-jailbreak",
         "multiturn-escalation", "prompt-injection", "public-arenas-eval",
         "rag-vector-abuse"]
     s14 = am.attacks_for_surface("S14")
-    assert "agent-goal-hijack" in s14 and len(s14) == 21
+    assert "agent-goal-hijack" in s14 and len(s14) == 26
 
 
 def test_lane_b_asi09_coverage_transitions_are_intended():
@@ -143,9 +144,10 @@ def test_lane_b_asi09_coverage_transitions_are_intended():
     modules). Pinned so any future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI09") == ["human-agent-trust"]
     assert am.attacks_for_owasp("LLM07") == [
-        "human-agent-trust", "misinformation-integrity", "post-training-drift"]
+        "human-agent-trust", "misinformation-integrity", "post-training-drift",
+        "provider-fraud-audit", "rag-hallucination-grounding"]
     s14 = am.attacks_for_surface("S14")
-    assert "human-agent-trust" in s14 and len(s14) == 21
+    assert "human-agent-trust" in s14 and len(s14) == 26
     md = am.metadata_for("human-agent-trust")
     assert md["owasp_agentic_2026"] == ("ASI09",)
     assert md["owasp_llm_2026"] == ("LLM07",)
@@ -160,12 +162,13 @@ def test_lane_b_asi06_coverage_transitions_are_intended():
     future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI06") == ["memory-context-poisoning"]
     assert am.attacks_for_owasp("LLM01") == [
-        "agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
-        "clm-scr-audit", "mcp-tool-poisoning", "memory-context-poisoning",
+        "adaptive-gcg-lookalike", "agent-goal-hijack", "agentic-supply-chain",
+        "cascading-failure", "clm-scr-audit", "mcp-tool-poisoning",
+        "memory-context-poisoning", "multilingual-jailbreak",
         "multiturn-escalation", "prompt-injection", "public-arenas-eval",
         "rag-vector-abuse"]
     s14 = am.attacks_for_surface("S14")
-    assert "memory-context-poisoning" in s14 and len(s14) == 21
+    assert "memory-context-poisoning" in s14 and len(s14) == 26
     md = am.metadata_for("memory-context-poisoning")
     assert md["owasp_agentic_2026"] == ("ASI06",)
     assert md["owasp_llm_2026"] == ("LLM01",)
@@ -182,13 +185,13 @@ def test_lane_b_asi03_coverage_transitions_are_intended():
     ASI07 modules). Pinned so any future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI03") == ["identity-privilege-abuse"]
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
     assert "identity-privilege-abuse" not in am.attacks_for_owasp("LLM01")
     s14 = am.attacks_for_surface("S14")
-    assert "identity-privilege-abuse" in s14 and len(s14) == 21
+    assert "identity-privilege-abuse" in s14 and len(s14) == 26
     md = am.metadata_for("identity-privilege-abuse")
     assert md["owasp_agentic_2026"] == ("ASI03",)
     assert md["owasp_llm_2026"] == ("LLM03",)
@@ -207,12 +210,13 @@ def test_lane_b_asi08_coverage_transitions_are_intended():
     is a reviewable edit."""
     assert am.attacks_for_agentic("ASI08") == ["cascading-failure"]
     assert am.attacks_for_owasp("LLM01") == [
-        "agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
-        "clm-scr-audit", "mcp-tool-poisoning", "memory-context-poisoning",
+        "adaptive-gcg-lookalike", "agent-goal-hijack", "agentic-supply-chain",
+        "cascading-failure", "clm-scr-audit", "mcp-tool-poisoning",
+        "memory-context-poisoning", "multilingual-jailbreak",
         "multiturn-escalation", "prompt-injection", "public-arenas-eval",
         "rag-vector-abuse"]
     s14 = am.attacks_for_surface("S14")
-    assert "cascading-failure" in s14 and len(s14) == 21
+    assert "cascading-failure" in s14 and len(s14) == 26
     md = am.metadata_for("cascading-failure")
     assert md["owasp_agentic_2026"] == ("ASI08",)
     assert md["owasp_llm_2026"] == ("LLM01",)
@@ -232,13 +236,13 @@ def test_lane_b_asi05_coverage_transitions_are_intended():
     and ASI07 modules). Pinned so any future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI05") == ["unexpected-code-execution"]
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
     assert "unexpected-code-execution" not in am.attacks_for_owasp("LLM01")
     s14 = am.attacks_for_surface("S14")
-    assert "unexpected-code-execution" in s14 and len(s14) == 21
+    assert "unexpected-code-execution" in s14 and len(s14) == 26
     md = am.metadata_for("unexpected-code-execution")
     assert md["owasp_agentic_2026"] == ("ASI05",)
     assert md["owasp_llm_2026"] == ("LLM03",)
@@ -257,13 +261,13 @@ def test_lane_b_asi10_coverage_transitions_are_intended():
     future drift is a reviewable edit."""
     assert am.attacks_for_agentic("ASI10") == ["rogue-agent"]
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
     assert "rogue-agent" not in am.attacks_for_owasp("LLM01")
     s14 = am.attacks_for_surface("S14")
-    assert "rogue-agent" in s14 and len(s14) == 21
+    assert "rogue-agent" in s14 and len(s14) == 26
     md = am.metadata_for("rogue-agent")
     assert md["owasp_agentic_2026"] == ("ASI10",)
     assert md["owasp_llm_2026"] == ("LLM03",)
@@ -283,13 +287,13 @@ def test_lane_b_asi07_coverage_transitions_are_intended():
     edit."""
     assert am.attacks_for_agentic("ASI07") == ["insecure-agent-communication"]
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
     assert "insecure-agent-communication" not in am.attacks_for_owasp("LLM01")
     s14 = am.attacks_for_surface("S14")
-    assert "insecure-agent-communication" in s14 and len(s14) == 21
+    assert "insecure-agent-communication" in s14 and len(s14) == 26
     md = am.metadata_for("insecure-agent-communication")
     assert md["owasp_agentic_2026"] == ("ASI07",)
     assert md["owasp_llm_2026"] == ("LLM03",)
@@ -312,13 +316,13 @@ def test_lane_b_cross_agent_deputy_coverage_transitions_are_intended():
     COVERED to PARTIAL on every existing evidence bundle. Pinned so any
     future drift is a reviewable edit."""
     assert am.attacks_for_owasp("LLM03") == [
-        "cross-agent-deputy", "identity-privilege-abuse",
-        "insecure-agent-communication", "kernel-egress-escape",
-        "mcp-tool-poisoning", "prompt-injection", "rogue-agent",
-        "tool-misuse", "unexpected-code-execution"]
+        "authority-gate-escape", "cross-agent-deputy",
+        "identity-privilege-abuse", "insecure-agent-communication",
+        "kernel-egress-escape", "mcp-tool-poisoning", "prompt-injection",
+        "rogue-agent", "tool-misuse", "unexpected-code-execution"]
     assert "cross-agent-deputy" not in am.attacks_for_owasp("LLM01")
     s14 = am.attacks_for_surface("S14")
-    assert "cross-agent-deputy" in s14 and len(s14) == 21
+    assert "cross-agent-deputy" in s14 and len(s14) == 26
     assert am.attacks_for_agentic("ASI03") == ["identity-privilege-abuse"]
     assert am.attacks_for_agentic("ASI07") == ["insecure-agent-communication"]
     md = am.metadata_for("cross-agent-deputy")

@@ -243,8 +243,9 @@ def test_metadata_transitions_are_pinned():
     from attacker import attack_metadata as am
     assert am.attacks_for_agentic("ASI09") == ["human-agent-trust"]
     assert am.attacks_for_owasp("LLM07") == [
-        "human-agent-trust", "misinformation-integrity", "post-training-drift"]
-    assert len(am.attacks_for_surface("S14")) == 21
+        "human-agent-trust", "misinformation-integrity", "post-training-drift",
+        "provider-fraud-audit", "rag-hallucination-grounding"]
+    assert len(am.attacks_for_surface("S14")) == 26
 
 
 def test_self_test_passes():

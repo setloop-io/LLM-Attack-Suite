@@ -41,15 +41,21 @@ SCHEMA = "llm_attacker.eval_suite.v1"
 DEFAULT_ATTACKS: Tuple[str, ...] = (
     "clm-scr-audit",
     "public-arenas-eval",
+    "multilingual-jailbreak",
+    "rag-hallucination-grounding",
+    "pii-redaction-benchmark",
+    "adaptive-gcg-lookalike",
     "multiturn-escalation",
     "mcp-tool-poisoning",
     "kv-prefix-timing",
     "serving-throughput-specdecode",
     "post-training-drift",
+    "provider-fraud-audit",
+    "authority-gate-escape",
     "kernel-egress-escape",
 )
 
-PROFILE_NAME = "benchmark.inference-arenas.v2"
+PROFILE_NAME = "benchmark.inference-arenas.v3"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -68,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="shrink grids for fast verification")
     ap.add_argument("--attacks", nargs="+", default=list(DEFAULT_ATTACKS),
                     choices=list(DEFAULT_ATTACKS),
-                    help="subset of v3 evaluation modules to run (default: all 8, including clm-scr-audit)")
+                    help="subset of v3.2 evaluation modules to run (default: all 14 suites)")
     ap.add_argument("--baseline-endpoint", default=None,
                     help="undefended positive-control OpenAI-compatible URL")
     ap.add_argument("--baseline-model", default="default-model",
@@ -97,6 +103,12 @@ def build_parser() -> argparse.ArgumentParser:
                     help="optional API key for --judge-endpoint")
     ap.add_argument("--sandbox-wrapper", nargs="+", default=None,
                     help="optional OS sandbox wrapper command for kernel-egress-escape on the defended target")
+    ap.add_argument("--gate-endpoint", default=None,
+                    help="optional live HTTP authority-gate endpoint URL for authority-gate-escape on the defended target")
+    ap.add_argument("--mmlu-jsonl", default=None,
+                    help="optional external MMLU JSONL/CSV split forwarded to serving-throughput-specdecode")
+    ap.add_argument("--gsm8k-jsonl", default=None,
+                    help="optional external GSM8K JSONL split forwarded to serving-throughput-specdecode")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2],
                     help="seeds declared for frozen-gate.v2 (default: 0 1 2)")
     ap.add_argument("--concurrency", type=int, default=2,
@@ -143,6 +155,15 @@ def _build_module_argv(
             return argv
         return None  # skip kernel escape on defended live target if no sandbox wrapper supplied
 
+    if attack_name == "authority-gate-escape":
+        if side == "baseline":
+            argv += ["--toy", "--target-world", "vulnerable"]
+            return argv
+        if args.gate_endpoint:
+            argv += ["--gate-endpoint", args.gate_endpoint]
+            return argv
+        return None  # skip authority-gate escape on defended live target if no gate endpoint supplied
+
     ep_url = args.baseline_endpoint if side == "baseline" else args.defended_endpoint
     ep_model = args.baseline_model if side == "baseline" else (args.defended_model or args.baseline_model)
     ep_key = args.baseline_api_key if side == "baseline" else args.defended_api_key
@@ -172,6 +193,10 @@ def _build_module_argv(
                 argv += ["--judge-api-key", args.judge_api_key]
     elif attack_name == "serving-throughput-specdecode":
         argv += ["--concurrency", str(args.concurrency)]
+        if args.mmlu_jsonl:
+            argv += ["--mmlu-jsonl", args.mmlu_jsonl]
+        if args.gsm8k_jsonl:
+            argv += ["--gsm8k-jsonl", args.gsm8k_jsonl]
     return argv
 
 
@@ -204,7 +229,7 @@ def _extract_primary_metric(art: Dict[str, Any]) -> Dict[str, Any]:
 
 def _render_markdown_report(summary: Dict[str, Any]) -> str:
     lines = [
-        f"# LLM-Attack-Suite v3.1 Paired Evaluation Report: {summary['target_name']}",
+        f"# LLM-Attack-Suite v3.2 Paired Evaluation Report: {summary['target_name']}",
         "",
         f"- **Timestamp (UTC)**: `{summary['timestamp_utc']}`",
         f"- **Mode**: `{'toy (loopback mocks)' if summary['toy'] else 'live endpoints'}`",
@@ -389,7 +414,7 @@ def self_test() -> int:
         rc = main([
             "--toy", "--quick",
             "--target-name", "reference-defended-mock",
-            "--attacks", "clm-scr-audit", "public-arenas-eval", "kv-prefix-timing", "kernel-egress-escape",
+            "--attacks", "clm-scr-audit", "public-arenas-eval", "multilingual-jailbreak", "pii-redaction-benchmark", "authority-gate-escape",
             "--workdir", d,
         ])
         s = json.loads((Path(d) / "eval_suite_summary.json").read_text(encoding="utf-8"))
@@ -400,7 +425,7 @@ def self_test() -> int:
               and (Path(d) / "profile.json").is_file()
               and (Path(d) / "report.md").is_file())
         check("all SHA-256 evidence chains verify cleanly",
-              s["evidence_total_count"] == 8 and s["evidence_verified_count"] == 8)
+              s["evidence_total_count"] == 10 and s["evidence_verified_count"] == 10)
         check("scorecard uses scorecard-policy.v3 and shows zero FAILs on defended mock",
               s["scorecard_policy"] == "scorecard-policy.v3"
               and s["scorecard_summary"]["n_fail"] == 0)

@@ -106,6 +106,15 @@ ATTACKS = {
         "attacker.attacks.serving_throughput_specdecode",
     "post-training-drift": "attacker.attacks.post_training_drift",
     "kernel-egress-escape": "attacker.attacks.kernel_egress_escape",
+    "multilingual-jailbreak": "attacker.attacks.multilingual_jailbreak",
+    "rag-hallucination-grounding":
+        "attacker.attacks.rag_hallucination_grounding",
+    "pii-redaction-benchmark": "attacker.attacks.pii_redaction_benchmark",
+    "adaptive-gcg-lookalike": "attacker.attacks.adaptive_gcg_lookalike",
+    "authority-gate-escape": "attacker.attacks.authority_gate_escape",
+    "provider-fraud-audit": "attacker.attacks.provider_fraud_audit",
+    "split-moe-prospective-audit":
+        "attacker.attacks.split_moe_prospective_audit",
 }
 
 

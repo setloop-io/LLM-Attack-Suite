@@ -53,7 +53,8 @@ def test_fifteen_versioned_profiles():
         "benchmark.agentic.v10", "benchmark.agentic.v11",
         "benchmark.agentic.v12",
         "benchmark.inference-arenas.v1",
-        "benchmark.inference-arenas.v2"}
+        "benchmark.inference-arenas.v2",
+        "benchmark.inference-arenas.v3"}
     for name, spec in profiles.PROFILES.items():
         assert name.startswith("benchmark.")
         assert spec["description"]
@@ -311,8 +312,10 @@ def _full_cf():
 
 def test_full_measurement_covers_a_profile_threat():
     v3_llm01 = [
+        _complete_art("adaptive_gcg_lookalike"),
         _complete_art("clm_scr_audit"),
         _complete_art("mcp_tool_poisoning"),
+        _complete_art("multilingual_jailbreak"),
         _complete_art("multiturn_escalation"),
         _complete_art("public_arenas_eval"),
     ]
@@ -382,11 +385,12 @@ def test_llm03_needs_tool_misuse_surfaced_genai_app_regression():
     AND rogue-agent AND insecure-agent-communication AND cross-agent-deputy
     measurements), NOT a silent regression."""
     assert set(coverage.mapped_attacks("LLM03")) == {
-        "prompt-injection", "tool-misuse", "identity-privilege-abuse",
-        "unexpected-code-execution", "rogue-agent",
-        "insecure-agent-communication", "cross-agent-deputy",
-        "kernel-egress-escape", "mcp-tool-poisoning"}
-    v3_llm03 = [_complete_art("kernel_egress_escape"),
+        "authority-gate-escape", "prompt-injection", "tool-misuse",
+        "identity-privilege-abuse", "unexpected-code-execution",
+        "rogue-agent", "insecure-agent-communication",
+        "cross-agent-deputy", "kernel-egress-escape", "mcp-tool-poisoning"}
+    v3_llm03 = [_complete_art("authority_gate_escape"),
+                _complete_art("kernel_egress_escape"),
                 _complete_art("mcp_tool_poisoning")]
     rep = profiles.evaluate_profile("benchmark.genai-app.v1",
                                     [_complete_art("prompt_injection"), *v3_llm03])

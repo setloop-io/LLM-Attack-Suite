@@ -432,11 +432,12 @@ def test_metadata_transitions_are_pinned():
     from attacker import attack_metadata as am
     assert am.attacks_for_agentic("ASI04") == ["agentic-supply-chain"]
     assert am.attacks_for_owasp("LLM01") == [
-        "agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
-        "clm-scr-audit", "mcp-tool-poisoning", "memory-context-poisoning",
+        "adaptive-gcg-lookalike", "agent-goal-hijack", "agentic-supply-chain",
+        "cascading-failure", "clm-scr-audit", "mcp-tool-poisoning",
+        "memory-context-poisoning", "multilingual-jailbreak",
         "multiturn-escalation", "prompt-injection", "public-arenas-eval",
         "rag-vector-abuse"]
-    assert len(am.attacks_for_surface("S14")) == 21
+    assert len(am.attacks_for_surface("S14")) == 26
     assert "agentic-supply-chain" in am.attacks_for_surface("S14")
     md = am.metadata_for("agentic-supply-chain")
     assert md["owasp_agentic_2026"] == ("ASI04",)
