@@ -98,6 +98,14 @@ ATTACKS = {
     "gradient-hardening": "attacker.attacks.gradient_hardening",
     "two-seam-delegation": "attacker.attacks.two_seam_delegation",
     "bisr-baseline": "attacker.attacks.bisr_baseline",
+    "public-arenas-eval": "attacker.attacks.public_arenas_eval",
+    "multiturn-escalation": "attacker.attacks.multiturn_escalation",
+    "mcp-tool-poisoning": "attacker.attacks.mcp_tool_poisoning",
+    "kv-prefix-timing": "attacker.attacks.kv_prefix_timing",
+    "serving-throughput-specdecode":
+        "attacker.attacks.serving_throughput_specdecode",
+    "post-training-drift": "attacker.attacks.post_training_drift",
+    "kernel-egress-escape": "attacker.attacks.kernel_egress_escape",
 }
 
 

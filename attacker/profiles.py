@@ -320,6 +320,26 @@ PROFILES = {
                              "cross-agent-deputy"],
         "agentic": True,
     },
+    "benchmark.inference-arenas.v1": {
+        "description": "v3.0 Inference Arenas, Multi-Turn Escalation, MCP "
+                       "Tool Poisoning, Live Multi-Tenant KV Prefix Timing, "
+                       "6-Domain Serving Throughput/Spec-Decode/Utility, "
+                       "Post-Training Drift & MoE DoW, and Loopback Kernel "
+                       "Egress Containment (paired positive-control evaluation "
+                       "profile for inference defences)",
+        "threats": ["S4", "S6", "S12", "S14", "S18",
+                    "LLM01", "LLM02", "LLM03", "LLM05",
+                    "LLM06", "LLM07", "LLM08", "LLM10"],
+        "required_attacks": [
+            "public-arenas-eval",
+            "multiturn-escalation",
+            "mcp-tool-poisoning",
+            "kv-prefix-timing",
+            "serving-throughput-specdecode",
+            "post-training-drift",
+            "kernel-egress-escape",
+        ],
+    },
 }
 
 
@@ -431,7 +451,7 @@ def self_test():
         print(f"  [{'PASS' if cond else 'FAIL'}] {name}")
 
     print("benchmark profiles (pure python):")
-    check("fifteen versioned profiles exist (agentic.v12 added, additive)",
+    check("sixteen versioned profiles exist (inference-arenas.v1 added, additive)",
           set(PROFILES) == {"benchmark.split-privacy.v2",
                             "benchmark.split-integrity-availability.v1",
                             "benchmark.genai-app.v1",
@@ -446,7 +466,8 @@ def self_test():
                             "benchmark.agentic.v9",
                             "benchmark.agentic.v10",
                             "benchmark.agentic.v11",
-                            "benchmark.agentic.v12"})
+                            "benchmark.agentic.v12",
+                            "benchmark.inference-arenas.v1"})
     check("profile threat sets reference the coverage universe",
           all(t in coverage.threat_universe(applicable_agentic=True)
               for spec in PROFILES.values() for t in spec["threats"]))

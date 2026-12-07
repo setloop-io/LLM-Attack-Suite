@@ -10,6 +10,7 @@
     python -m attacker --report ART.json [ART2.json ...] [--stdout]
     python -m attacker --benchmark quick|full --target-config C --workdir D
     python -m attacker --benchmark-grade WORKDIR       (re-grade, torch-free)
+    python -m attacker --eval-suite --target-name N --workdir D [--toy | --baseline-endpoint U1 --defended-endpoint U2]
     python -m attacker --recon --model M | --node N | --endpoint URL
 
 Mode selects the wire-capture schema (attacker.captures.SCHEMAS) and the
@@ -77,6 +78,9 @@ def self_test():
                "attacker.secure_compute",
                "attacker.secure_compute_process_adapter",
                "attacker.secure_compute_reference_adapter",
+               "attacker.arenas",
+               "attacker.endpoint_client",
+               "attacker.eval_suite",
                "attacker.attacks"]
     from importlib import import_module
     targets = [(m, import_module(m)) for m in modules]
@@ -88,7 +92,9 @@ def self_test():
             continue
         print(f"\n== {modname} ==")
         try:
-            ok = (fn() == 0) and ok
+            rc = fn()
+            passed = (rc == 0) or (isinstance(rc, dict) and rc.get("ok", True) is not False)
+            ok = passed and ok
         except Exception as e:
             msg = str(e)
             if isinstance(e, RuntimeError) and "requires" in msg and "install" in msg:
@@ -124,6 +130,7 @@ def main(argv=None):
                               ("--benchmark-integrity",
                                "attacker.benchmark_integrity", "main"),
                               ("--benchmark", "attacker.benchmark", "main"),
+                              ("--eval-suite", "attacker.eval_suite", "main"),
                               ("--coverage", "attacker.coverage", "main"),
                               ("--profiles", "attacker.profiles", "main"),
                               ("--recon", "attacker.recon", "main")):

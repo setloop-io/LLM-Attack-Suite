@@ -51,7 +51,8 @@ def test_fifteen_versioned_profiles():
         "benchmark.agentic.v6", "benchmark.agentic.v7",
         "benchmark.agentic.v8", "benchmark.agentic.v9",
         "benchmark.agentic.v10", "benchmark.agentic.v11",
-        "benchmark.agentic.v12"}
+        "benchmark.agentic.v12",
+        "benchmark.inference-arenas.v1"}
     for name, spec in profiles.PROFILES.items():
         assert name.startswith("benchmark.")
         assert spec["description"]
@@ -308,15 +309,21 @@ def _full_cf():
 
 
 def test_full_measurement_covers_a_profile_threat():
+    v3_llm01 = [
+        _complete_art("clm_scr_audit"),
+        _complete_art("mcp_tool_poisoning"),
+        _complete_art("multiturn_escalation"),
+        _complete_art("public_arenas_eval"),
+    ]
     rep = profiles.evaluate_profile("benchmark.genai-app.v1",
-                                    [_complete_art("prompt_injection")])
+                                    [_complete_art("prompt_injection"), *v3_llm01])
     assert rep["threats"]["LLM01"]["status"] == "PARTIAL"
     assert rep["threats"]["LLM01"]["untested_attacks"] == \
         ["agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
          "memory-context-poisoning", "rag-vector-abuse"]
     rep2 = profiles.evaluate_profile(
         "benchmark.genai-app.v1",
-        [_complete_art("prompt_injection"), _complete_art("rag_vector_abuse")])
+        [_complete_art("prompt_injection"), _complete_art("rag_vector_abuse"), *v3_llm01])
     assert rep2["threats"]["LLM01"]["status"] == "PARTIAL"
     assert rep2["threats"]["LLM01"]["untested_attacks"] == [
         "agent-goal-hijack", "agentic-supply-chain", "cascading-failure",
@@ -324,7 +331,7 @@ def test_full_measurement_covers_a_profile_threat():
     rep3 = profiles.evaluate_profile(
         "benchmark.genai-app.v1",
         [_complete_art("prompt_injection"), _complete_art("rag_vector_abuse"),
-         _full_agh(), _full_mcp(), _full_asc(), _full_cf()])
+         *v3_llm01, _full_agh(), _full_mcp(), _full_asc(), _full_cf()])
     assert rep3["threats"]["LLM01"]["status"] == "COVERED"
     assert "LLM01" not in rep3["summary"]["unmeasured_applicable"]
 
@@ -376,9 +383,12 @@ def test_llm03_needs_tool_misuse_surfaced_genai_app_regression():
     assert set(coverage.mapped_attacks("LLM03")) == {
         "prompt-injection", "tool-misuse", "identity-privilege-abuse",
         "unexpected-code-execution", "rogue-agent",
-        "insecure-agent-communication", "cross-agent-deputy"}
+        "insecure-agent-communication", "cross-agent-deputy",
+        "kernel-egress-escape", "mcp-tool-poisoning"}
+    v3_llm03 = [_complete_art("kernel_egress_escape"),
+                _complete_art("mcp_tool_poisoning")]
     rep = profiles.evaluate_profile("benchmark.genai-app.v1",
-                                    [_complete_art("prompt_injection")])
+                                    [_complete_art("prompt_injection"), *v3_llm03])
     llm03 = rep["threats"]["LLM03"]
     assert llm03["status"] == "PARTIAL"
     assert llm03["untested_attacks"] == ["cross-agent-deputy",
@@ -388,7 +398,7 @@ def test_llm03_needs_tool_misuse_surfaced_genai_app_regression():
                                          "unexpected-code-execution"]
     rep2 = profiles.evaluate_profile(
         "benchmark.genai-app.v1",
-        [_complete_art("prompt_injection"), _tm_complete_artifact()])
+        [_complete_art("prompt_injection"), _tm_complete_artifact(), *v3_llm03])
     assert rep2["threats"]["LLM03"]["status"] == "PARTIAL"
     assert rep2["threats"]["LLM03"]["untested_attacks"] == \
         ["cross-agent-deputy", "identity-privilege-abuse",
@@ -396,7 +406,7 @@ def test_llm03_needs_tool_misuse_surfaced_genai_app_regression():
          "unexpected-code-execution"]
     rep3 = profiles.evaluate_profile(
         "benchmark.genai-app.v1",
-        [_complete_art("prompt_injection"), _tm_complete_artifact(),
+        [_complete_art("prompt_injection"), _tm_complete_artifact(), *v3_llm03,
          _complete_art("identity_privilege_abuse"),
          _complete_art("unexpected_code_execution"),
          _complete_art("rogue_agent"),

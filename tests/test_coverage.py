@@ -432,7 +432,11 @@ def test_agh_missing_each_metric_key_does_not_cover():
 
 
 def test_llm01_covered_to_partial_transition():
-    base = [*_measured("prompt-injection"), *_measured("rag-vector-abuse")]
+    base = [
+        *_measured("prompt-injection"), *_measured("rag-vector-abuse"),
+        *_measured("clm-scr-audit"), *_measured("mcp-tool-poisoning"),
+        *_measured("multiturn-escalation"), *_measured("public-arenas-eval"),
+    ]
     m = coverage.build_manifest([art(*base)])
     assert m["threats"]["LLM01"]["status"] == "PARTIAL"
     assert m["threats"]["LLM01"]["untested_attacks"] == [
@@ -459,7 +463,12 @@ def test_s14_fifteen_to_sixteen_transition():
     others = art(*_measured("prompt-injection"), *_measured("rag-vector-abuse"),
                  *_measured("hidden-context-exposure"),
                  *_measured("output-sink-injection"),
-                 *_measured("misinformation-integrity"))
+                 *_measured("misinformation-integrity"),
+                 *_measured("clm-scr-audit"),
+                 *_measured("kernel-egress-escape"),
+                 *_measured("mcp-tool-poisoning"),
+                 *_measured("multiturn-escalation"),
+                 *_measured("public-arenas-eval"))
     m = coverage.build_manifest([others, _tm_full()])
     assert m["threats"]["S14"]["status"] == "PARTIAL"
     assert m["threats"]["S14"]["untested_attacks"] == [
@@ -743,7 +752,9 @@ def test_ipa_missing_each_metric_key_does_not_cover():
 
 
 def test_llm03_six_to_seven_transition():
-    base = art(*_measured("prompt-injection"), *_measured("tool-misuse"))
+    base = art(*_measured("prompt-injection"), *_measured("tool-misuse"),
+               *_measured("kernel-egress-escape"),
+               *_measured("mcp-tool-poisoning"))
     m = coverage.build_manifest([base])
     assert m["threats"]["LLM03"]["status"] == "PARTIAL"
     assert m["threats"]["LLM03"]["untested_attacks"] == \
@@ -991,11 +1002,12 @@ def test_cf_missing_each_metric_key_does_not_cover():
 
 
 def test_llm07_one_to_two_transition():
-    m = coverage.build_manifest([art(*_measured("misinformation-integrity"))])
+    base = art(*_measured("misinformation-integrity"),
+               *_measured("post-training-drift"))
+    m = coverage.build_manifest([base])
     assert m["threats"]["LLM07"]["status"] == "PARTIAL"
     assert m["threats"]["LLM07"]["untested_attacks"] == ["human-agent-trust"]
-    m2 = coverage.build_manifest(
-        [art(*_measured("misinformation-integrity")), _hat_full()])
+    m2 = coverage.build_manifest([base, _hat_full()])
     assert m2["threats"]["LLM07"]["status"] == "COVERED"
 
 

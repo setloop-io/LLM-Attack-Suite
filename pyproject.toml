@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-attacker"
-version = "1.0.0"
+version = "3.0.0"
 readme = "README.md"
 description = "Modular adversarial attack suite for LLM privacy and security evaluation (torch-free friendly)"
 requires-python = ">=3.12"
